@@ -1,0 +1,188 @@
+{
+  "title": "Celestix",
+  "description": "Risk Assessment Tool",
+  "fields": [
+    {
+      "type": "form-input",
+      "label": "Name",
+      "field_name": "name",
+      "data_type": "text",
+      "required": true
+    },
+    {
+      "type": "form-input",
+      "label": "Email",
+      "field_name": "email",
+      "data_type": "email",
+      "required": true
+    },
+    {
+      "type": "form-input",
+      "label": "Contact Number",
+      "field_name": "contact_number",
+      "data_type": "tel",
+      "required": true
+    },
+    {
+      "type": "mcq",
+      "question": "You are on a TV game show and can choose one of the following. Which would you take?",
+      "field_name": "q1",
+      "options": [
+        {"text": "1000 in cash", "marks": 1},
+        {"text": "A 50% chance at winning 5000", "marks": 3},
+        {"text": "A 5% chance of winning 20000", "marks": 5}
+      ]
+    },
+    {
+      "type": "mcq",
+      "question": "If you unexpectedly received 20,000 to invest, what would you do?",
+      "field_name": "q2",
+      "options": [
+        {"text": "Deposit in bank account, money market, or an insured CD", "marks": 1},
+        {"text": "Invest in safe high quality bonds or mutual fund.", "marks": 3},
+        {"text": "Invest in stocks or derivatives.", "marks": 5}
+      ]
+    },
+    {
+      "type": "mcq",
+      "question": "In terms of experience, how comfortable are you investing in stocks or stock mutual funds?",
+      "field_name": "q3",
+      "options": [
+        {"text": "Not at all comfortable", "marks": 1},
+        {"text": "Somewhat comfortable", "marks": 3},
+        {"text": "Very comfortable.", "marks": 5}
+      ]
+    },
+    {
+      "type": "mcq",
+      "question": "When you think of the word risk which of the following words comes to mind first?",
+      "field_name": "q4",
+      "options": [
+        {"text": "Loss", "marks": 1},
+        {"text": "Uncertainty", "marks": 3},
+        {"text": "Opportunity", "marks": 3},
+        {"text": "Thrill", "marks": 5}
+      ]
+    },
+    {
+      "type": "mcq",
+      "question": "If you had to invest 20,00,000 which of the following investment choices would you find most appealing?",
+      "field_name": "q5",
+      "options": [
+        {"text": "60% in low risk investment, 30% medium risk investment, 10% in high risk", "marks": 1},
+        {"text": "30% in low risk investment, 40% medium risk investment, 30% in high risk", "marks": 3},
+        {"text": "10% in low risk investment, 40% medium risk investment, 50% in high risk", "marks": 5}
+      ]
+    },
+    {
+      "type": "mcq",
+      "question": "When you invest money, what is most important to you?",
+      "field_name": "q6",
+      "options": [
+        {"text": "Keeping my money safe", "marks": 1},
+        {"text": "Getting steady earnings", "marks": 3},
+        {"text": "Growing my money slowly", "marks": 3},
+        {"text": "Making more money, even if ups and downs happen", "marks": 5}
+      ]
+    },
+    {
+      "type": "mcq",
+      "question": "How do you feel if your savings go down for a short time?",
+      "field_name": "q7",
+      "options": [
+        {"text": "Very uneasy", "marks": 1},
+        {"text": "A bit worried", "marks": 3},
+        {"text": "Not much bothered", "marks": 5},
+        {"text": "I think it's normal and don't mind", "marks": 5}
+      ]
+    },
+    {
+      "type": "mcq",
+      "question": "Your money plans are mainly for:",
+      "field_name": "q8",
+      "options": [
+        {"text": "Short-Term Needs", "marks": 5},
+        {"text": "2-3 Years", "marks": 3},
+        {"text": "5-10 Years", "marks": 3},
+        {"text": "Over 10 Years or More", "marks": 1}
+      ]
+    },
+    {
+      "type": "mcq",
+      "question": "When you hear about new ways to invest, you:",
+      "field_name": "q9",
+      "options": [
+        {"text": "Usually avoid them", "marks": 1},
+        {"text": "Think a lot before trying", "marks": 1},
+        {"text": "Sometimes try new ideas", "marks": 3},
+        {"text": "Are interested and want to learn more", "marks": 5}
+      ]
+    },
+    {
+      "type": "mcq",
+      "question": "How often do you check your investments?",
+      "field_name": "q10",
+      "options": [
+        {"text": "Every Day", "marks": 5},
+        {"text": "Every Week", "marks": 3},
+        {"text": "Every Month", "marks": 3},
+        {"text": "Every Few Months or Yearly", "marks": 1}
+      ]
+    },
+    {
+      "type": "mcq",
+      "question": "In changing markets, you:",
+      "field_name": "q11",
+      "options": [
+        {"text": "Get stressed and want changes", "marks": 1},
+        {"text": "Speak to an expert for advice", "marks": 3},
+        {"text": "Try to stay calm", "marks": 3},
+        {"text": "Wait patiently and follow your plan", "marks": 5}
+      ]
+    },
+    {
+      "type": "mcq",
+      "question": "If the market drops, you mostly:",
+      "field_name": "q12",
+      "options": [
+        {"text": "Want to exit entirely", "marks": 1},
+        {"text": "Hold for a while, maybe change plans", "marks": 1},
+        {"text": "Stay with your investments", "marks": 3},
+        {"text": "Look to buy more if prices are lower", "marks": 5}
+      ]
+    },
+    {
+      "type": "mcq",
+      "question": "You are at a dinner party and friends are talking about a hot new investment. What do you do?",
+      "field_name": "q13",
+      "options": [
+        {"text": "Listen, but keep your plan unchanged", "marks": 1},
+        {"text": "Ask for more info, maybe look into it later", "marks": 3},
+        {"text": "Feel like trying a small amount", "marks": 3},
+        {"text": "Jump in quickly if others are positive", "marks": 5}
+      ]
+    },
+    {
+      "type": "mcq",
+      "question": "Imagine your goal is to save for a vacation in two years. How do you invest?",
+      "field_name": "q14",
+      "options": [
+        {"text": "Only use safe savings products", "marks": 1},
+        {"text": "Mix savings with some short-term mutual funds", "marks": 3},
+        {"text": "Try a mix of options, including shares", "marks": 3},
+        {"text": "Use fast-growing investments for bigger returns", "marks": 5}
+      ]
+    },
+    {
+      "type": "mcq",
+      "question": "Your best friend wants to start a business and asks if you'd like to invest a small amount.",
+      "field_name": "q15",
+      "options": [
+        {"text": "Support them with advice instead of money", "marks": 1},
+        {"text": "Invest a little, but only if you trust their plan", "marks": 3},
+        {"text": "Join fully; sounds exciting", "marks": 5},
+        {"text": "Wait for more information before deciding", "marks": 3}
+      ]
+    }
+  ]
+}
