@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Risk Assessment Tool</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f3f4f6;
+            --surface: #ffffff;
+            --text: #1f2937;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        button.export-btn {
+            background-color: #10b981;
+            margin-bottom: 15px;
+        }
+
+        button.export-btn:hover {
+            background-color: #059669;
+        }
+        
+        button.delete-btn {
+            background-color: #ef4444;
+            padding: 5px 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f9fafb;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .badge.low { background-color: #10b981; }
+        .badge.medium { background-color: #f59e0b; }
+        .badge.high { background-color: #ef4444; }
+        .badge.critical { background-color: #7f1d1d; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🛡️ Team Risk Assessment Dashboard</h1>
+        <p>Identify, evaluate, and manage project risks collaboratively.</p>
+    </header>
+
+    <div class="card">
+        <h3>Add New Risk</h3>
+        <form id="riskForm">
+            <div class="form-group">
+                <label>Risk Title</label>
+                <input type="text" id="title" required placeholder="e.g., Server downtime">
+            </div>
+            
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="description" rows="3" required placeholder="Describe the risk in detail..."></textarea>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Likelihood (1-5)</label>
+                    <select id="likelihood" required>
+                        <option value="1">1 - Rare</option>
+                        <option value="2">2 - Unlikely</option>
+                        <option value="3">3 - Possible</option>
+                        <option value="4">4 - Likely</option>
+                        <option value="5">5 - Almost Certain</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Impact (1-5)</label>
+                    <select id="impact" required>
+                        <option value="1">1 - Negligible</option>
+                        <option value="2">2 - Minor</option>
+                        <option value="3">3 - Moderate</option>
+                        <option value="4">4 - Major</option>
+                        <option value="5">5 - Catastrophic</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Mitigation Strategy</label>
+                <input type="text" id="mitigation" required placeholder="How will we prevent or handle this?">
+            </div>
+
+            <button type="submit">+ Add Risk</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3>Registered Risks</h3>
+            <button class="export-btn" onclick="exportToCSV()">📥 Export to CSV</button>
+        </div>
+        <div style="overflow-x: auto;">
+            <table id="riskTable">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Mitigation</th>
+                        <th>Likelihood</th>
+                        <th>Impact</th>
+                        <th>Risk Score</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Rows will be injected here via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    let risks = JSON.parse(localStorage.getItem('team_risks')) || [];
+
+    function calculateRiskLevel(score) {
+        if (score <= 4) return { label: 'Low', class: 'low' };
+        if (score <= 9) return { label: 'Medium', class: 'medium' };
+        if (score <= 15) return { label: 'High', class: 'high' };
+        return { label: 'Critical', class: 'critical' };
+    }
+
+    function renderTable() {
+        const tbody = document.querySelector('#riskTable tbody');
+        tbody.innerHTML = '';
+
+        risks.forEach((risk, index) => {
+            const score = risk.likelihood * risk.impact;
+            const level = calculateRiskLevel(score);
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>${risk.title}</strong><br><small>${risk.description}</small></td>
+                <td>${risk.mitigation}</td>
+                <td>${risk.likelihood}</td>
+                <td>${risk.impact}</td>
+                <td><span class="badge ${level.class}">${score} - ${level.label}</span></td>
+                <td><button class="delete-btn" onclick="deleteRisk(${index})">Delete</button></td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    document.getElementById('riskForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const newRisk = {
+            title: document.getElementById('title').value,
+            description: document.getElementById('description').value,
+            likelihood: parseInt(document.getElementById('likelihood').value),
+            impact: parseInt(document.getElementById('impact').value),
+            mitigation: document.getElementById('mitigation').value
+        };
+
+        risks.push(newRisk);
+        localStorage.setItem('team_risks', JSON.stringify(risks));
+        
+        this.reset();
+        renderTable();
+    });
+
+    function deleteRisk(index) {
+        risks.splice(index, 1);
+        localStorage.setItem('team_risks', JSON.stringify(risks));
+        renderTable();
+    }
+
+    function exportToCSV() {
+        if (risks.length === 0) {
+            alert("No risks to export!");
+            return;
+        }
+
+        let csvContent = "data:text/csv;charset=utf-8,";
+        csvContent += "Title,Description,Likelihood,Impact,Score,Mitigation\n";
+
+        risks.forEach(r => {
+            const score = r.likelihood * r.impact;
+            const row = `"${r.title}","${r.description}",${r.likelihood},${r.impact},${score},"${r.mitigation}"`;
+            csvContent += row + "\n";
+        });
+
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", "Team_Risk_Assessment.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // Initial render
+    renderTable();
+</script>
+
+</body>
+</html>
